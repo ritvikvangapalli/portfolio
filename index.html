@@ -9,28 +9,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ========================================================
-     APPLE DESIGN SYSTEM (Pro Dark / Cupertino Aesthetic)
+     AUTHENTIC CURRENT APPLE WEBSITE DESIGN SYSTEM (2024-2026)
      ======================================================== */
   :root {
-    --apple-black: #000000;
     --apple-bg: #000000;
-    --apple-surface: #161617;
-    --apple-surface-hover: #1d1d1f;
-    --apple-card: rgba(22, 22, 23, 0.85);
-    --apple-card-hover: rgba(29, 29, 31, 0.95);
-    --apple-border: rgba(255, 255, 255, 0.12);
-    --apple-border-light: rgba(255, 255, 255, 0.2);
+    --apple-nav-bg: rgba(0, 0, 0, 0.8);
+    --apple-subnav-bg: rgba(22, 22, 23, 0.8);
+    --apple-card: #161617;
+    --apple-card-secondary: #1d1d1f;
+    --apple-card-hover: #222225;
+    --apple-border: rgba(255, 255, 255, 0.08);
+    --apple-border-strong: rgba(255, 255, 255, 0.16);
     --apple-blue: #2997ff;
-    --apple-blue-hover: #0077ed;
-    --apple-blue-glow: rgba(41, 151, 255, 0.25);
-    --apple-text: #f5f5f7;
-    --apple-text-secondary: #86868b;
-    --apple-text-tertiary: #6e6e73;
+    --apple-blue-btn: #0071e3;
+    --apple-blue-btn-hover: #0077ed;
+    --apple-text-white: #f5f5f7;
+    --apple-text-gray: #86868b;
+    --apple-text-darkgray: #6e6e73;
     --apple-green: #30d158;
     --apple-purple: #bf5af2;
     --apple-amber: #ff9f0a;
-    --font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+    --font-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,356 +43,416 @@
 
   body {
     background-color: var(--apple-bg);
-    color: var(--apple-text);
-    font-family: var(--font-sf);
-    line-height: 1.5;
+    color: var(--apple-text-white);
+    font-family: var(--font-apple);
+    line-height: 1.47059;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.022em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    position: relative;
-    letter-spacing: -0.012em;
   }
 
-  /* Apple Scroll Progress Indicator */
+  /* Apple Scroll Indicator */
   #scrollProgress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
+    height: 2.5px;
     width: 100%;
     background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158);
     transform-origin: 0 50%;
     transform: scaleX(0);
-    z-index: 1000;
+    z-index: 10000;
   }
   @supports (animation-timeline: scroll()) {
     #scrollProgress {
-      animation: appleScrollProgress auto linear;
+      animation: growIndicator auto linear;
       animation-timeline: scroll(root);
     }
-    @keyframes appleScrollProgress {
+    @keyframes growIndicator {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
   }
 
-  /* Apple Ambient Radial Mesh */
-  .apple-mesh-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 0;
-    background: 
-      radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.12) 0%, transparent 60%),
-      radial-gradient(circle at 85% 35%, rgba(191, 90, 242, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 15% 70%, rgba(48, 209, 88, 0.06) 0%, transparent 55%);
-    opacity: 0.8;
-  }
-
-  /* Apple Navigation Bar */
-  header.apple-nav {
+  /* Apple Global Navigation Bar (44px) */
+  header.global-nav {
     position: sticky;
     top: 0;
-    z-index: 990;
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    background: rgba(0, 0, 0, 0.78);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+    z-index: 999;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: var(--apple-nav-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    height: 44px;
+    display: flex;
+    align-items: center;
   }
-  .apple-nav-inner {
-    max-width: 1060px;
+  .global-nav-inner {
+    max-width: 1024px;
     margin: 0 auto;
-    padding: 0 24px;
-    height: 52px;
+    padding: 0 22px;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  .apple-brand {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--apple-text);
+  .apple-logo-link {
+    color: var(--apple-text-white);
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 8px;
-    letter-spacing: -0.01em;
+    opacity: 0.9;
+    transition: opacity 0.2s;
   }
-  .apple-brand svg {
-    width: 15px;
-    height: 15px;
+  .apple-logo-link:hover { opacity: 1; }
+  .apple-logo-link svg {
+    width: 16px;
+    height: 16px;
     fill: currentColor;
   }
-  .apple-nav-links {
+  .global-nav-links {
     display: flex;
-    gap: 24px;
+    gap: 28px;
     list-style: none;
   }
-  .apple-nav-links a {
-    color: var(--apple-text-secondary);
+  .global-nav-links a {
+    color: var(--apple-text-gray);
     text-decoration: none;
     font-size: 12px;
     font-weight: 400;
-    transition: color 0.2s ease;
     letter-spacing: -0.01em;
+    transition: color 0.2s ease;
   }
-  .apple-nav-links a:hover {
-    color: var(--apple-text);
+  .global-nav-links a:hover {
+    color: var(--apple-text-white);
+  }
+
+  /* Secondary Sticky Product Subnav (like iPhone Pro / Mac) */
+  nav.sub-nav {
+    position: sticky;
+    top: 44px;
+    z-index: 990;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: rgba(22, 22, 23, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    height: 52px;
+    display: flex;
+    align-items: center;
+  }
+  .sub-nav-inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 22px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sub-nav-title {
+    font-size: 21px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .sub-nav-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .apple-tag-pill {
+    font-family: var(--font-code);
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--apple-text-white);
+    padding: 3px 9px;
+    border-radius: 980px;
+    letter-spacing: 0.02em;
+  }
+  .apple-tag-pill.accent {
+    background: rgba(41, 151, 255, 0.15);
+    border-color: rgba(41, 151, 255, 0.35);
+    color: var(--apple-blue);
   }
 
   /* Layout Container */
   .container {
-    max-width: 1060px;
+    max-width: 1024px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 22px;
     position: relative;
-    z-index: 2;
   }
 
-  /* Apple Hero Section */
+  /* ========================================================
+     APPLE HERO SECTION: CURRENT IPHONE / M4 MAC STYLE
+     ======================================================== */
   section.apple-hero {
-    padding: 110px 0 80px;
+    padding: 95px 0 85px;
     text-align: center;
     position: relative;
   }
-  .apple-eyebrow {
-    font-size: 14px;
+  .hero-eyebrow {
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--apple-blue);
-    margin-bottom: 12px;
-    display: inline-block;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    display: block;
   }
-  h1.apple-headline {
-    font-size: clamp(48px, 8.5vw, 84px);
+  h1.hero-title {
+    font-size: clamp(52px, 8.5vw, 88px);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.02;
-    margin-bottom: 14px;
+    line-height: 1.04;
+    margin-bottom: 12px;
     color: #ffffff;
   }
-  .gradient-silver {
+  .silver-gradient {
     background: linear-gradient(180deg, #ffffff 40%, #a1a1a6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .apple-subhead {
-    font-size: clamp(21px, 3.2vw, 27px);
+  .hero-headline {
+    font-size: clamp(24px, 3.8vw, 36px);
     font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--apple-text-secondary);
-    max-width: 820px;
-    margin: 0 auto 20px;
-    line-height: 1.35;
+    letter-spacing: -0.025em;
+    color: var(--apple-text-gray);
+    max-width: 780px;
+    margin: 0 auto 16px;
+    line-height: 1.25;
   }
-  .apple-lead-desc {
-    font-size: 17px;
+  .hero-academic-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px auto 28px;
+    max-width: 760px;
+  }
+  .meta-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 980px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #e5e5e7;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meta-badge strong {
+    color: var(--apple-blue);
+    font-family: var(--font-code);
+    font-size: 12px;
+  }
+
+  .hero-lead-text {
+    font-size: 18px;
     color: #a1a1a6;
-    max-width: 720px;
-    margin: 0 auto 36px;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
+    max-width: 700px;
+    margin: 0 auto 34px;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
   }
-  .apple-cta-group {
+
+  /* Apple CTA Buttons */
+  .apple-cta-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
     align-items: center;
   }
-
-  /* Apple Buttons & Links */
-  .apple-btn {
+  .apple-btn-blue {
+    background: var(--apple-blue-btn);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 980px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 10px 22px;
-    border-radius: 980px;
+  }
+  .apple-btn-blue:hover {
+    background: var(--apple-blue-btn-hover);
+    transform: scale(1.02);
+  }
+  .apple-btn-outline {
+    background: transparent;
+    color: var(--apple-blue);
+    border: 1px solid rgba(41, 151, 255, 0.45);
     font-size: 14px;
     font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 980px;
     text-decoration: none;
     letter-spacing: -0.01em;
-    transition: all 0.25s ease;
-    cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .apple-btn-primary {
-    background: var(--apple-blue);
-    color: #ffffff;
-  }
-  .apple-btn-primary:hover {
-    background: var(--apple-blue-hover);
-    box-shadow: 0 0 24px var(--apple-blue-glow);
+  .apple-btn-outline:hover {
+    background: rgba(41, 151, 255, 0.1);
+    border-color: var(--apple-blue);
     transform: scale(1.02);
   }
-  .apple-btn-secondary {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--apple-text);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
-  .apple-btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: scale(1.02);
-  }
-  .apple-text-link {
+  .apple-arrow-link {
     color: var(--apple-blue);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 4px;
     transition: color 0.2s ease;
   }
-  .apple-text-link:hover {
+  .apple-arrow-link:hover {
     text-decoration: underline;
-    color: #64b5f6;
   }
 
-  /* Apple Section Structure */
+  /* Section Framing */
   section.apple-section {
-    padding: 85px 0;
+    padding: 90px 0;
     border-top: 1px solid var(--apple-border);
   }
   .section-intro {
     margin-bottom: 40px;
   }
-  .apple-section-eyebrow {
+  .section-eyebrow {
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--apple-blue);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     display: block;
   }
-  .apple-section-title {
-    font-size: clamp(32px, 4.5vw, 44px);
+  .section-headline {
+    font-size: clamp(34px, 4.5vw, 48px);
     font-weight: 700;
     letter-spacing: -0.03em;
     color: #ffffff;
-    line-height: 1.15;
+    line-height: 1.1;
   }
-  .apple-section-subtitle {
-    font-size: 17px;
-    color: var(--apple-text-secondary);
+  .section-subheadline {
+    font-size: 18px;
+    color: var(--apple-text-gray);
     margin-top: 8px;
     max-width: 720px;
+    line-height: 1.5;
   }
 
-  /* Apple Bento Box / Card Design */
-  .apple-card {
-    background: var(--apple-surface);
+  /* Apple Bento Container */
+  .apple-bento-card {
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
-    border-radius: 24px;
-    padding: 36px 40px;
+    border-radius: 28px;
+    padding: 38px 42px;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
   }
-  .apple-card:hover {
-    background: var(--apple-surface-hover);
-    border-color: var(--apple-border-light);
+  .apple-bento-card:hover {
+    background: var(--apple-card-hover);
+    border-color: var(--apple-border-strong);
     transform: translateY(-3px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
   }
 
   /* Section 1: About Me */
-  .about-statement {
+  .about-text-statement {
     font-size: 20px;
     line-height: 1.6;
     color: #e5e5e7;
     letter-spacing: -0.015em;
-    font-weight: 400;
   }
   .apple-pill-highlight {
     color: #ffffff;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.08);
     padding: 2px 8px;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .apple-spec-grid {
+  .academic-credentials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
     margin-top: 32px;
-    padding-top: 28px;
+    padding-top: 26px;
     border-top: 1px solid var(--apple-border);
   }
-  .spec-item {
+  .cred-box {
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
-  .spec-title {
+  .cred-label {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--apple-text-tertiary);
+    color: var(--apple-text-darkgray);
     font-weight: 600;
   }
-  .spec-value {
+  .cred-val {
     font-size: 15px;
     font-weight: 600;
     color: #ffffff;
-    letter-spacing: -0.01em;
   }
 
-  /* Section 2: Skills Grid */
-  .apple-skills-grid {
+  /* Section 2: Skills Bento Shelf */
+  .skills-shelf {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 20px;
   }
-  .skill-bento {
-    background: var(--apple-surface);
+  .skill-tile {
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
-    border-radius: 20px;
+    border-radius: 22px;
     padding: 28px 30px;
-    transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: all 0.3s ease;
   }
-  .skill-bento:hover {
-    border-color: var(--apple-border-light);
-    background: var(--apple-surface-hover);
+  .skill-tile:hover {
+    border-color: var(--apple-border-strong);
+    background: var(--apple-card-hover);
     transform: translateY(-2px);
   }
-  .bento-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 17px;
+  .tile-title {
+    font-size: 18px;
     font-weight: 600;
     color: #ffffff;
-    margin-bottom: 8px;
     letter-spacing: -0.015em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .bento-caption {
-    font-size: 13px;
-    color: var(--apple-text-secondary);
+  .tile-desc {
+    font-size: 13.5px;
+    color: var(--apple-text-gray);
     margin-bottom: 16px;
     line-height: 1.5;
   }
-  .bento-chip-shelf {
+  .tile-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .apple-chip {
+  .apple-chip-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 7px 12px;
     border-radius: 980px;
     font-size: 12.5px;
@@ -400,28 +460,28 @@
     text-decoration: none;
     transition: all 0.2s ease;
   }
-  .apple-chip:hover {
+  .apple-chip-pill:hover {
     background: rgba(41, 151, 255, 0.15);
     border-color: var(--apple-blue);
     color: #ffffff;
     transform: translateY(-1px);
   }
-  .apple-chip .proof-pill {
-    font-family: var(--font-mono);
+  .chip-proof-tag {
+    font-family: var(--font-code);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--apple-blue);
     background: rgba(41, 151, 255, 0.18);
     padding: 1px 6px;
     border-radius: 980px;
   }
 
-  /* Section 3: S&AI Coursework Banner & PRs */
-  .course-hero-banner {
-    background: linear-gradient(135deg, rgba(29, 29, 31, 0.9) 0%, rgba(22, 22, 23, 0.95) 100%);
-    border: 1px solid var(--apple-border-light);
-    border-radius: 20px;
-    padding: 24px 30px;
+  /* Section 3: S&AI Course Repository Header & Tech Specs Stack */
+  .apple-repo-spotlight {
+    background: linear-gradient(135deg, rgba(29, 29, 31, 0.95) 0%, rgba(22, 22, 23, 0.98) 100%);
+    border: 1px solid var(--apple-border-strong);
+    border-radius: 24px;
+    padding: 26px 32px;
     margin-bottom: 24px;
     display: flex;
     flex-wrap: wrap;
@@ -429,16 +489,20 @@
     justify-content: space-between;
     gap: 18px;
   }
-  .course-meta-title {
+  .spotlight-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .spotlight-label {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--apple-blue);
     font-weight: 600;
-    margin-bottom: 4px;
   }
-  .course-repo-link {
-    font-size: 18px;
+  .spotlight-repo-name {
+    font-size: 19px;
     font-weight: 700;
     color: #ffffff;
     text-decoration: none;
@@ -447,71 +511,72 @@
     align-items: center;
     gap: 6px;
   }
-  .course-repo-link:hover {
+  .spotlight-repo-name:hover {
     color: var(--apple-blue);
   }
 
-  .stat-shelf {
+  /* Metrics Shelf */
+  .metrics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 16px;
-    margin-bottom: 26px;
+    margin-bottom: 28px;
   }
-  .stat-box {
-    background: var(--apple-surface);
+  .metric-card {
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
-    border-radius: 16px;
-    padding: 20px 22px;
-    text-align: left;
+    border-radius: 18px;
+    padding: 22px 24px;
   }
-  .stat-big {
-    font-size: 30px;
+  .metric-large {
+    font-size: 32px;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.03em;
   }
-  .stat-sub {
+  .metric-caption {
     font-size: 12px;
-    color: var(--apple-text-secondary);
+    color: var(--apple-text-gray);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     margin-top: 4px;
     font-weight: 500;
   }
 
-  .apple-pr-stack {
+  /* Apple PR Stack */
+  .pr-accordion-stack {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .apple-pr-row {
-    background: var(--apple-surface);
+  .apple-pr-entry {
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
-    border-radius: 18px;
-    padding: 24px 28px;
+    border-radius: 20px;
+    padding: 26px 30px;
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 22px;
     align-items: flex-start;
     transition: all 0.25s ease;
   }
-  .apple-pr-row:hover {
-    border-color: rgba(41, 151, 255, 0.45);
-    background: var(--apple-surface-hover);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  .apple-pr-entry:hover {
+    border-color: rgba(41, 151, 255, 0.5);
+    background: var(--apple-card-hover);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
   }
-  .apple-task-pill {
+  .apple-id-pill {
     background: rgba(41, 151, 255, 0.12);
-    border: 1px solid rgba(41, 151, 255, 0.3);
+    border: 1px solid rgba(41, 151, 255, 0.35);
     color: var(--apple-blue);
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 12px;
     font-weight: 700;
     padding: 6px 14px;
     border-radius: 980px;
     white-space: nowrap;
   }
-  .apple-pr-topbar {
+  .pr-meta-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -519,8 +584,8 @@
     gap: 10px;
     margin-bottom: 10px;
   }
-  .pr-headline {
-    font-size: 16.5px;
+  .pr-link-headline {
+    font-size: 17px;
     font-weight: 600;
     color: #ffffff;
     text-decoration: none;
@@ -529,90 +594,90 @@
     align-items: center;
     gap: 4px;
   }
-  .pr-headline:hover {
+  .pr-link-headline:hover {
     color: var(--apple-blue);
     text-decoration: underline;
   }
-  .verified-badge {
+  .verified-pill {
     background: rgba(48, 209, 88, 0.15);
     border: 1px solid rgba(48, 209, 88, 0.3);
-    color: #30d158;
+    color: var(--apple-green);
     font-size: 11px;
     font-weight: 600;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 980px;
     display: inline-flex;
     align-items: center;
     gap: 4px;
   }
-  .pr-desc {
+  .pr-body-desc {
     font-size: 14px;
     color: #d1d1d6;
     line-height: 1.6;
     margin-bottom: 8px;
   }
-  .pr-rationale {
+  .pr-body-rationale {
     font-size: 13px;
-    color: var(--apple-text-secondary);
-    background: rgba(0, 0, 0, 0.35);
+    color: var(--apple-text-gray);
+    background: rgba(0, 0, 0, 0.4);
     border-left: 2px solid var(--apple-blue);
     padding: 8px 14px;
     border-radius: 0 8px 8px 0;
     line-height: 1.5;
   }
 
-  /* Section 4: Projects (Apple Showcase) */
-  .apple-projects-grid {
+  /* Section 4: Projects */
+  .apple-projects-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(470px, 1fr));
     gap: 24px;
   }
   @media (max-width: 650px) {
-    .apple-projects-grid { grid-template-columns: 1fr; }
-    .apple-pr-row { grid-template-columns: 1fr; }
+    .apple-projects-gallery { grid-template-columns: 1fr; }
+    .apple-pr-entry { grid-template-columns: 1fr; }
   }
-  .project-showcase {
-    background: var(--apple-surface);
+  .project-apple-tile {
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
-    border-radius: 24px;
-    padding: 36px 38px;
+    border-radius: 26px;
+    padding: 36px 40px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .project-showcase:hover {
-    background: var(--apple-surface-hover);
-    border-color: var(--apple-border-light);
+  .project-apple-tile:hover {
+    background: var(--apple-card-hover);
+    border-color: var(--apple-border-strong);
     transform: translateY(-4px);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
   }
-  .project-header-bar {
+  .project-tile-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-  .project-apple-title {
+  .project-big-name {
     font-size: 24px;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.025em;
   }
-  .project-apple-summary {
+  .project-tagline {
     font-size: 15px;
-    color: var(--apple-text-secondary);
+    color: var(--apple-text-gray);
     margin-bottom: 20px;
-    line-height: 1.6;
+    line-height: 1.55;
   }
-  .apple-spec-block {
+  .apple-spec-row {
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 12px 16px;
     margin-bottom: 12px;
   }
-  .spec-head {
+  .spec-eyebrow {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -621,12 +686,12 @@
     display: block;
     margin-bottom: 3px;
   }
-  .spec-body {
+  .spec-text {
     font-size: 13.5px;
     color: #e5e5e7;
     line-height: 1.55;
   }
-  .project-cta-bar {
+  .project-action-row {
     margin-top: 22px;
     padding-top: 18px;
     border-top: 1px solid var(--apple-border);
@@ -635,22 +700,22 @@
     gap: 12px;
   }
 
-  /* Section 5: Education & Achievements */
-  .apple-split-grid {
+  /* Section 5: Education & Credentials */
+  .apple-credentials-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
   @media (max-width: 768px) {
-    .apple-split-grid { grid-template-columns: 1fr; }
+    .apple-credentials-row { grid-template-columns: 1fr; }
   }
-  .apple-info-card {
-    background: var(--apple-surface);
+  .apple-credential-card {
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
     border-radius: 24px;
-    padding: 34px 36px;
+    padding: 34px 38px;
   }
-  .card-h3 {
+  .card-header-label {
     font-size: 20px;
     font-weight: 700;
     color: #ffffff;
@@ -660,55 +725,55 @@
     align-items: center;
     gap: 8px;
   }
-  .timeline-entry {
-    border-left: 2px solid rgba(41, 151, 255, 0.35);
+  .credential-item {
+    border-left: 2px solid rgba(41, 151, 255, 0.4);
     padding-left: 18px;
     margin-bottom: 18px;
   }
-  .timeline-entry:last-child { margin-bottom: 0; }
-  .entry-title {
-    font-size: 16.5px;
+  .credential-item:last-child { margin-bottom: 0; }
+  .item-bold-title {
+    font-size: 17px;
     font-weight: 600;
     color: #ffffff;
     letter-spacing: -0.015em;
   }
-  .entry-meta {
-    font-size: 13px;
+  .item-sub-meta {
+    font-size: 13.5px;
     color: var(--apple-blue);
-    margin: 3px 0 6px;
+    margin: 4px 0 6px;
     font-weight: 500;
   }
-  .entry-desc {
+  .item-desc-text {
     font-size: 14px;
-    color: var(--apple-text-secondary);
+    color: var(--apple-text-gray);
     line-height: 1.6;
   }
 
-  /* Section 6: Contact Cards */
-  .apple-contact-shelf {
+  /* Section 6: Contact Shelf */
+  .apple-contact-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
   }
   .apple-contact-tile {
-    background: var(--apple-surface);
+    background: var(--apple-card);
     border: 1px solid var(--apple-border);
-    border-radius: 20px;
+    border-radius: 22px;
     padding: 26px 28px;
     display: flex;
     align-items: center;
     gap: 18px;
     text-decoration: none;
-    color: var(--apple-text);
+    color: var(--apple-text-white);
     transition: all 0.25s ease;
   }
   .apple-contact-tile:hover {
-    background: var(--apple-surface-hover);
+    background: var(--apple-card-hover);
     border-color: var(--apple-blue);
     transform: translateY(-2px);
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
   }
-  .contact-glyph {
+  .contact-icon-box {
     width: 48px;
     height: 48px;
     border-radius: 14px;
@@ -719,59 +784,63 @@
     justify-content: center;
     font-size: 22px;
   }
-  .contact-content {
+  .contact-text-box {
     display: flex;
     flex-direction: column;
   }
-  .contact-type {
+  .contact-type-label {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--apple-text-tertiary);
+    color: var(--apple-text-darkgray);
     font-weight: 600;
   }
-  .contact-val {
+  .contact-text-value {
     font-size: 15px;
     font-weight: 600;
     color: #ffffff;
     word-break: break-all;
   }
 
-  /* Apple Footer */
-  footer.apple-footer {
-    padding: 60px 0 40px;
+  /* Apple Global Footer */
+  footer.apple-global-footer {
+    padding: 60px 0 45px;
     border-top: 1px solid var(--apple-border);
     font-size: 12px;
-    color: var(--apple-text-tertiary);
+    color: var(--apple-text-darkgray);
     text-align: center;
     line-height: 1.7;
   }
-  .footer-copyright {
-    color: var(--apple-text-secondary);
+  .footer-legal-row {
+    color: var(--apple-text-gray);
     margin-bottom: 6px;
     font-weight: 500;
   }
+  .footer-sub-legal {
+    color: #515154;
+    font-size: 11px;
+  }
 
   @media (max-width: 768px) {
-    .apple-nav-links { display: none; }
-    h1.apple-headline { font-size: 42px; }
-    .apple-card { padding: 26px 24px; }
+    .global-nav-links { display: none; }
+    .sub-nav-badges { display: none; }
+    h1.hero-title { font-size: 46px; }
+    .apple-bento-card { padding: 26px 24px; }
   }
 </style>
 </head>
 <body>
 
 <div id="scrollProgress"></div>
-<div class="apple-mesh-bg"></div>
 
-<!-- Apple Global Nav -->
-<header class="apple-nav">
-  <div class="apple-nav-inner">
-    <a href="#hero" class="apple-brand">
+<!-- 1. Apple Global Nav (44px) -->
+<header class="global-nav">
+  <div class="global-nav-inner">
+    <a href="#hero" class="apple-logo-link" title="Ritvik Vangapalli Portfolio">
       <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.69-7.85-12-14.43-5.65-8.59-10.13-18.49-13.43-29.7-3.3-11.22-4.96-22.18-4.96-32.89 0-14.89 3.65-27.12 10.96-36.68 7.3-9.56 16.59-14.44 27.87-14.64 4.58 0 9.87 1.25 15.86 3.75 6 2.5 10.1 3.82 12.3 3.97 1.63-.15 5.75-1.46 12.37-3.92 6.62-2.46 12.01-3.6 16.18-3.41 12.56.6 22.75 5.17 30.58 13.72-10.9 6.57-16.23 15.65-16 27.24.27 9.17 3.74 16.89 10.42 23.16 6.68 6.27 14.77 9.87 24.26 10.8-2.3 7.02-5.18 14.18-8.64 21.48zm-32.33-108.9c0-6.72 2.45-13.06 7.36-18.03 4.9-4.96 11.02-8.08 18.34-9.33.22 1.48.33 2.91.33 4.29 0 6.62-2.57 13.06-7.7 18.33-5.14 5.27-11.23 8.3-18.28 9.09-.05-1.45-.05-2.89-.05-4.35z"/></svg>
-      <span>Ritvik Vangapalli</span>
+      <span style="font-size:13px; font-weight:600;">Ritvik Vangapalli</span>
     </a>
-    <ul class="apple-nav-links">
+    <ul class="global-nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contributions">S&AI Contributions</a></li>
@@ -782,67 +851,102 @@
   </div>
 </header>
 
+<!-- 2. Apple Secondary Product Sub-Nav (Sticky 52px) -->
+<nav class="sub-nav">
+  <div class="sub-nav-inner">
+    <a href="#hero" class="sub-nav-title">Ritvik Vangapalli</a>
+    <div class="sub-nav-badges">
+      <span class="apple-tag-pill accent">URN: e26b07f0774</span>
+      <span class="apple-tag-pill">Batch: Ramanujan</span>
+      <span class="apple-tag-pill">Lab: Mocktheta</span>
+      <span class="apple-tag-pill">Class of 2030</span>
+    </div>
+  </div>
+</nav>
+
 <main class="container">
 
   <!-- ========================================================
-       APPLE HERO: MASSIVE BOLD TYPOGRAPHY
+       APPLE HERO SECTION (MASSIVE BOLD ANNOUNCEMENT)
        ======================================================== -->
   <section class="apple-hero" id="hero">
-    <span class="apple-eyebrow">Academic & Software Engineering Portfolio</span>
-    <h1 class="apple-headline">
-      <span class="gradient-silver">Ritvik Vangapalli</span>
+    <span class="hero-eyebrow">Academic & Software Engineering Portfolio</span>
+    <h1 class="hero-title">
+      <span class="silver-gradient">Ritvik Vangapalli</span>
     </h1>
-    <p class="apple-subhead">
-      B.Tech in Computer Science & Artificial Intelligence &bull; Class of 2030
-    </p>
-    <p class="apple-lead-desc">
+    <div class="hero-headline">
+      B.Tech in Computer Science & Artificial Intelligence
+    </div>
+
+    <!-- Official Student Identifiers -->
+    <div class="hero-academic-meta">
+      <div class="meta-badge">
+        <span>URN:</span> <strong>e26b07f0774</strong>
+      </div>
+      <div class="meta-badge">
+        <span>Batch:</span> <strong>Ramanujan</strong>
+      </div>
+      <div class="meta-badge">
+        <span>Lab:</span> <strong>Mocktheta</strong>
+      </div>
+      <div class="meta-badge">
+        <span>Standing:</span> <strong>1st Year (Grad: May 2030)</strong>
+      </div>
+    </div>
+
+    <p class="hero-lead-text">
       Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune.<br>
       Focused on core Python algorithmic engineering, rigorous software test suites, and generative AI systems. Aspiring <strong>Software Engineering & AI Intern</strong>.
     </p>
-    <div class="apple-cta-group">
-      <a href="#contributions" class="apple-btn apple-btn-primary">View S&AI Contributions (All 10 Tasks) ↓</a>
-      <a href="#projects" class="apple-btn apple-btn-secondary">Explore Projects</a>
-      <a href="https://github.com/ritvikvangapalli" target="_blank" class="apple-text-link">Visit GitHub Profile ›</a>
+
+    <div class="apple-cta-bar">
+      <a href="#contributions" class="apple-btn-blue">View S&AI Contributions (All 10 Tasks) ↓</a>
+      <a href="#projects" class="apple-btn-outline">Explore Projects</a>
+      <a href="https://github.com/ritvikvangapalli" target="_blank" class="apple-arrow-link">GitHub: @ritvikvangapalli ›</a>
     </div>
   </section>
 
   <!-- ========================================================
        SECTION 1: ABOUT ME (1 Mark)
-       Rubric: 3-5 sentences detailing degree, year, technical
-       focus, and professional objectives. No placeholder text.
+       Requirements: 3-5 sentences detailing degree, year,
+       technical focus, and professional objectives.
        ======================================================== -->
   <section class="apple-section" id="about">
     <div class="section-intro">
-      <span class="apple-section-eyebrow">01 / Overview</span>
-      <h2 class="apple-section-title">About Me.</h2>
-      <p class="apple-section-subtitle">Academic background, areas of technical focus, and professional objectives.</p>
+      <span class="section-eyebrow">01 / Profile Overview</span>
+      <h2 class="section-headline">1. About Me.</h2>
+      <p class="section-subheadline">Degree program, current academic standing, technical focus, and career objectives.</p>
     </div>
 
-    <div class="apple-card">
-      <p class="about-statement">
-        My name is <span class="apple-pill-highlight">Ritvik Vangapalli</span>, a first-year undergraduate pursuing a <span class="apple-pill-highlight">B.Tech in Computer Science and Artificial Intelligence</span> at the <span class="apple-pill-highlight">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</span> (Class of 2030). My technical focus is centered on <span class="apple-pill-highlight">core Python algorithmic development</span>, rigorous test-driven verification suites (unit, boundary, and mutation testing), and rapid full-stack prototyping leveraging AI-assisted workflows ("vibe coding"). I am actively preparing for <span class="apple-pill-highlight">Software Engineering & AI Intern</span> positions where I can bridge algorithmic rigor with intelligent client-side systems.
+    <div class="apple-bento-card">
+      <p class="about-text-statement">
+        My name is <span class="apple-pill-highlight">Ritvik Vangapalli</span> (URN: <span class="apple-pill-highlight" style="font-family:var(--font-code);">e26b07f0774</span>), a first-year undergraduate pursuing a <span class="apple-pill-highlight">B.Tech in Computer Science and Artificial Intelligence</span> in Batch <span class="apple-pill-highlight">Ramanujan</span> (Lab: <span class="apple-pill-highlight">Mocktheta</span>) at the <span class="apple-pill-highlight">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</span> (Class of 2030). My technical focus is centered on <span class="apple-pill-highlight">core Python algorithmic development</span>, rigorous test-driven verification suites (unit, boundary, and mutation testing), and rapid full-stack prototyping leveraging AI-assisted workflows ("vibe coding"). I am actively preparing for <span class="apple-pill-highlight">Software Engineering & AI Intern</span> positions where I can bridge algorithmic rigor with intelligent client-side systems.
       </p>
 
-      <div class="apple-spec-grid">
-        <div class="spec-item">
-          <span class="spec-title">Full Name</span>
-          <span class="spec-value">Ritvik Vangapalli</span>
+      <div class="academic-credentials-grid">
+        <div class="cred-box">
+          <span class="cred-label">Full Name</span>
+          <span class="cred-val">Ritvik Vangapalli</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-title">Degree Program</span>
-          <span class="spec-value">B.Tech in CS & AI</span>
+        <div class="cred-box">
+          <span class="cred-label">URN Number</span>
+          <span class="cred-val" style="font-family:var(--font-code); color:var(--apple-blue);">e26b07f0774</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-title">Institution</span>
-          <span class="spec-value">Newton School of Technology (ADYPU)</span>
+        <div class="cred-box">
+          <span class="cred-label">Assigned Batch</span>
+          <span class="cred-val">Ramanujan</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-title">Academic Year</span>
-          <span class="spec-value">1st Year (Graduation: May 2030)</span>
+        <div class="cred-box">
+          <span class="cred-label">Assigned Lab</span>
+          <span class="cred-val">Mocktheta</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-title">Target Career Role</span>
-          <span class="spec-value">Software Engineering & AI Intern</span>
+        <div class="cred-box">
+          <span class="cred-label">Degree & University</span>
+          <span class="cred-val">B.Tech CS & AI (ADYPU, Pune)</span>
+        </div>
+        <div class="cred-box">
+          <span class="cred-label">Target Role</span>
+          <span class="cred-val">Software Engineering & AI Intern</span>
         </div>
       </div>
     </div>
@@ -850,154 +954,154 @@
 
   <!-- ========================================================
        SECTION 2: SKILLS (1.5 Marks)
-       Rubric: Categorized skills. Each entry MUST link directly
-       to relevant project code or PRs demonstrating applied experience.
+       Requirements: Categorized technical skills. Each entry
+       MUST link directly to relevant project code or PRs.
        ======================================================== -->
   <section class="apple-section" id="skills">
     <div class="section-intro">
-      <span class="apple-section-eyebrow">02 / Capabilities</span>
-      <h2 class="apple-section-title">Skills. Proven in Code.</h2>
-      <p class="apple-section-subtitle">Categorized competencies. Every single skill links directly to applied pull requests and repositories.</p>
+      <span class="section-eyebrow">02 / Technical Stack</span>
+      <h2 class="section-headline">2. Skills. Proven in Code.</h2>
+      <p class="section-subheadline">Categorized technical competencies. Every single skill is backed by a direct link to applied pull requests and repositories.</p>
     </div>
 
-    <div class="apple-skills-grid">
+    <div class="skills-shelf">
 
       <!-- Bento 1: Core Python -->
-      <div class="skill-bento">
+      <div class="skill-tile">
         <div>
-          <div class="bento-header">
+          <div class="tile-title">
             <span>🐍 Core Programming (Hands-On)</span>
           </div>
-          <p class="bento-caption">Directly written, profiled, and verified across algorithmic production codebases.</p>
+          <p class="tile-desc">Directly written, verified, and profiled across algorithm repositories and course pull requests.</p>
         </div>
-        <div class="bento-chip-shelf">
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/73" target="_blank">
+        <div class="tile-chips">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/73" target="_blank">
             <span>Python (Core & Matrix Transforms)</span>
-            <span class="proof-pill">PR #73</span>
+            <span class="chip-proof-tag">PR #73</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/72" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/72" target="_blank">
             <span>Bit Manipulation & Bitwise Logic</span>
-            <span class="proof-pill">PR #72</span>
+            <span class="chip-proof-tag">PR #72</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/70" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/70" target="_blank">
             <span>Object-Oriented Trees & Refactoring</span>
-            <span class="proof-pill">PR #70</span>
+            <span class="chip-proof-tag">PR #70</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/65" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/65" target="_blank">
             <span>Sorting Algorithms & Complexity</span>
-            <span class="proof-pill">PR #65</span>
+            <span class="chip-proof-tag">PR #65</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/67" target="_blank">
-            <span>Stack Depth Invariants & Path Finding</span>
-            <span class="proof-pill">PR #67</span>
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/67" target="_blank">
+            <span>Stack Invariants & Path Finding</span>
+            <span class="chip-proof-tag">PR #67</span>
           </a>
         </div>
       </div>
 
       <!-- Bento 2: Testing & QA -->
-      <div class="skill-bento">
+      <div class="skill-tile">
         <div>
-          <div class="bento-header">
+          <div class="tile-title">
             <span>🧪 Software Testing & QA Verification</span>
           </div>
-          <p class="bento-caption">Unit test fixtures, boundary analysis, mutation testing, and doctest state transitions.</p>
+          <p class="tile-desc">Unit test fixtures, boundary analysis, mutation checking, and doctest state transitions.</p>
         </div>
-        <div class="bento-chip-shelf">
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/64" target="_blank">
+        <div class="tile-chips">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/64" target="_blank">
             <span>Mutation Testing & Mutant Kill Checks</span>
-            <span class="proof-pill">PR #64</span>
+            <span class="chip-proof-tag">PR #64</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/66" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/66" target="_blank">
             <span>Boundary Analysis (`unittest` Fixtures)</span>
-            <span class="proof-pill">PR #66</span>
+            <span class="chip-proof-tag">PR #66</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/69" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/69" target="_blank">
             <span>Data Structure State Isolation Tests</span>
-            <span class="proof-pill">PR #69</span>
+            <span class="chip-proof-tag">PR #69</span>
           </a>
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pull/71" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pull/71" target="_blank">
             <span>Doctest Verification & State Tracing</span>
-            <span class="proof-pill">PR #71</span>
+            <span class="chip-proof-tag">PR #71</span>
           </a>
         </div>
       </div>
 
       <!-- Bento 3: AI-Assisted Vibe Coding -->
-      <div class="skill-bento">
+      <div class="skill-tile">
         <div>
-          <div class="bento-header">
+          <div class="tile-title">
             <span>⚡ AI-Assisted Engineering ("Vibe Coding")</span>
           </div>
-          <p class="bento-caption">Rapid full-stack prototyping, prompt-to-product UI scaffolding, and procedural systems.</p>
+          <p class="tile-desc">Rapid full-stack prototyping, prompt-to-product UI scaffolding, and procedural systems.</p>
         </div>
-        <div class="bento-chip-shelf">
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/Vakeel-Desk/blob/main/app.js" target="_blank">
+        <div class="tile-chips">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/Vakeel-Desk/blob/main/app.js" target="_blank">
             <span>Prompt-to-Product Architecture</span>
-            <span class="proof-pill">Vakeel-Desk</span>
+            <span class="chip-proof-tag">Vakeel-Desk</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/mini-google/blob/main/index.html" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/mini-google/blob/main/index.html" target="_blank">
             <span>Client-Side Algorithmic UI</span>
-            <span class="proof-pill">Mini-Google</span>
+            <span class="chip-proof-tag">Mini-Google</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer/blob/main/index.html" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer/blob/main/index.html" target="_blank">
             <span>Web Audio API Procedural Sound</span>
-            <span class="proof-pill">Varanasi-Exp</span>
+            <span class="chip-proof-tag">Varanasi-Exp</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/llm-pipeline-explorer" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/llm-pipeline-explorer" target="_blank">
             <span>Interactive Parameter Controls</span>
-            <span class="proof-pill">LLM-Pipeline</span>
+            <span class="chip-proof-tag">LLM-Pipeline</span>
           </a>
         </div>
       </div>
 
       <!-- Bento 4: AI & Neural Inference -->
-      <div class="skill-bento">
+      <div class="skill-tile">
         <div>
-          <div class="bento-header">
+          <div class="tile-title">
             <span>🧠 AI & In-Browser Inference</span>
           </div>
-          <p class="bento-caption">Quantized neural weights, transformer tokenization, and Markovian web surfing.</p>
+          <p class="tile-desc">Quantized neural weights, transformer tokenization, and Markovian web surfing.</p>
         </div>
-        <div class="bento-chip-shelf">
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer/blob/main/index.html" target="_blank">
+        <div class="tile-chips">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer/blob/main/index.html" target="_blank">
             <span>Transformers.js & Client ONNX</span>
-            <span class="proof-pill">Codebase</span>
+            <span class="chip-proof-tag">Codebase</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer/blob/main/index.html" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer/blob/main/index.html" target="_blank">
             <span>LogSoftmax & Perplexity Math</span>
-            <span class="proof-pill">index.html</span>
+            <span class="chip-proof-tag">index.html</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/mini-google/blob/main/index.html" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/mini-google/blob/main/index.html" target="_blank">
             <span>Random Surfer PageRank Graph</span>
-            <span class="proof-pill">Mini-Google</span>
+            <span class="chip-proof-tag">Mini-Google</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/Vakeel-Desk/blob/main/logic.js" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/Vakeel-Desk/blob/main/logic.js" target="_blank">
             <span>Gemma 4 Local Model Workflows</span>
-            <span class="proof-pill">Vakeel-Desk</span>
+            <span class="chip-proof-tag">Vakeel-Desk</span>
           </a>
         </div>
       </div>
 
       <!-- Bento 5: Version Control -->
-      <div class="skill-bento">
+      <div class="skill-tile">
         <div>
-          <div class="bento-header">
+          <div class="tile-title">
             <span>🛠️ Git & Open-Source Workflows</span>
           </div>
-          <p class="bento-caption">Fork-and-pull workflows, branch isolation, and multi-repo project synchronization.</p>
+          <p class="tile-desc">Fork-and-pull workflows, branch isolation, and multi-repo project synchronization.</p>
         </div>
-        <div class="bento-chip-shelf">
-          <a class="apple-chip" href="https://github.com/S-AI-Projects/algorithms/pulls?q=author%3Aritvikvangapalli" target="_blank">
+        <div class="tile-chips">
+          <a class="apple-chip-pill" href="https://github.com/S-AI-Projects/algorithms/pulls?q=author%3Aritvikvangapalli" target="_blank">
             <span>GitHub PR Review & Merge Standards</span>
-            <span class="proof-pill">10 PRs</span>
+            <span class="chip-proof-tag">10 PRs</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/minigit" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/minigit" target="_blank">
             <span>Git Internals & CLI Operation</span>
-            <span class="proof-pill">minigit</span>
+            <span class="chip-proof-tag">minigit</span>
           </a>
-          <a class="apple-chip" href="https://github.com/ritvikvangapalli/portfolio" target="_blank">
+          <a class="apple-chip-pill" href="https://github.com/ritvikvangapalli/portfolio" target="_blank">
             <span>GitHub Pages CI/CD Deployment</span>
-            <span class="proof-pill">portfolio</span>
+            <span class="chip-proof-tag">portfolio</span>
           </a>
         </div>
       </div>
@@ -1008,150 +1112,150 @@
   <!-- ========================================================
        SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (3 Marks)
        Rubric: Name of S&AI-Projects repository alongside direct
-       hyper-links to all submitted PRs. Task ID, code modifications,
-       and technical rationale required for each.
+       hyper-links to ALL submitted pull requests. Task ID, code
+       modifications, and technical rationale required for each.
        ======================================================== -->
   <section class="apple-section" id="contributions">
     <div class="section-intro">
-      <span class="apple-section-eyebrow">03 / Core Coursework (Highest Weight: 3 Marks)</span>
-      <h2 class="apple-section-title">S&AI Open-Source Contributions.</h2>
-      <p class="apple-section-subtitle">
+      <span class="section-eyebrow">03 / Core Coursework (Highest Weight: 3 Marks)</span>
+      <h2 class="section-headline">3. S&AI Open-Source Contributions.</h2>
+      <p class="section-subheadline">
         Original production contributions submitted during the Software & AI course. Verified against official GitHub records.
       </p>
     </div>
 
     <!-- Apple Showcase Repo Header -->
-    <div class="course-hero-banner">
-      <div>
-        <div class="course-meta-title">Official Upstream Repository</div>
-        <a class="course-repo-link" href="https://github.com/S-AI-Projects/algorithms" target="_blank">
+    <div class="apple-repo-spotlight">
+      <div class="spotlight-left">
+        <span class="spotlight-label">Official Upstream Course Repository</span>
+        <a class="spotlight-repo-name" href="https://github.com/S-AI-Projects/algorithms" target="_blank">
           S-AI-Projects / algorithms ›
         </a>
       </div>
-      <div>
-        <div class="course-meta-title">Student Forked Repository</div>
-        <a class="course-repo-link" href="https://github.com/ritvikvangapalli/algorithms" target="_blank">
+      <div class="spotlight-left">
+        <span class="spotlight-label">Student Forked Repository</span>
+        <a class="spotlight-repo-name" href="https://github.com/ritvikvangapalli/algorithms" target="_blank">
           ritvikvangapalli / algorithms ›
         </a>
       </div>
-      <div>
-        <div class="course-meta-title">Verified Author Filter</div>
-        <a class="course-repo-link" href="https://github.com/S-AI-Projects/algorithms/pulls?q=author%3Aritvikvangapalli" target="_blank" style="color:var(--apple-blue);">
+      <div class="spotlight-left">
+        <span class="spotlight-label">Verified Author Filter</span>
+        <a class="spotlight-repo-name" href="https://github.com/S-AI-Projects/algorithms/pulls?q=author%3Aritvikvangapalli" target="_blank" style="color:var(--apple-blue);">
           View all PRs by @ritvikvangapalli ›
         </a>
       </div>
     </div>
 
     <!-- Stat Highlights -->
-    <div class="stat-shelf">
-      <div class="stat-box">
-        <div class="stat-big">10 / 10</div>
-        <div class="stat-sub">Tasks Completed & Documented</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-large">10 / 10</div>
+        <div class="metric-caption">Tasks Completed & Documented</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-big">11</div>
-        <div class="stat-sub">Total GitHub Pull Requests</div>
+      <div class="metric-card">
+        <div class="metric-large">11</div>
+        <div class="metric-caption">Total GitHub Pull Requests</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-big">100%</div>
-        <div class="stat-sub">Active Hyperlink Integrity</div>
+      <div class="metric-card">
+        <div class="metric-large">100%</div>
+        <div class="metric-caption">Active Hyperlink Integrity</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-big">3.0 / 3.0</div>
-        <div class="stat-sub">Maximum Mark Compliance</div>
+      <div class="metric-card">
+        <div class="metric-large">3.0 / 3.0</div>
+        <div class="metric-caption">Maximum Mark Target</div>
       </div>
     </div>
 
     <!-- All 10 Course Task Cards -->
-    <div class="apple-pr-stack">
+    <div class="pr-accordion-stack">
 
-      <!-- PR 1 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T031</div>
+      <!-- PR 1: Task R24-T031 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T031</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/65" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/65" target="_blank">
               PR #65: test(sorting): add focused regression tests for cycle_sort (R24-T031) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added 5 regression test methods in <code>tests/test_sorting.py</code> covering edge fixtures: <code>[3, 1, 2]</code>, duplicate values <code>[2, 2, 1]</code>, pre-sorted arrays, reverse-sorted arrays, and single-element lists. Independently verified both return values and in-place memory mutation.
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Cycle sort is theoretically optimal for minimizing memory writes (guaranteeing $\mathcal{O}(n)$ writes). Regression fixtures ensure write-count optimization remains intact without unintended memory mutation bugs.
           </div>
         </div>
       </div>
 
-      <!-- PR 2 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T032</div>
+      <!-- PR 2: Task R24-T032 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T032</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/66" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/66" target="_blank">
               PR #66: test(math): add boundary tests and explicit domain checks for prime_check (R24-T032) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added boundary checks in <code>tests/test_math.py</code> testing negative integers, 0, 1 (non-prime base cases), 2 (the smallest and only even prime), 3, composite even numbers, and large known primes (e.g., 997).
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Number theoretic functions frequently suffer from off-by-one errors around 0, 1, and 2. Explicit domain boundary verification guarantees strict mathematical correctness.
           </div>
         </div>
       </div>
 
-      <!-- PR 3 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T033</div>
+      <!-- PR 3: Task R24-T033 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T033</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/67" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/67" target="_blank">
               PR #67: test(stack): add oracle comparison and stack fixture tests for length_longest_path (R24-T033) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Implemented stack-depth verification tests in <code>tests/test_stack.py</code> evaluating hierarchical tab-indented file system strings against an independent reference oracle.
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Verifies that stack push/pop transitions correctly simulate directory hierarchies without leaking directory lengths into sibling branches.
           </div>
         </div>
       </div>
 
-      <!-- PR 4 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T034</div>
+      <!-- PR 4: Task R24-T034 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T034</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/68" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/68" target="_blank">
               PR #68: test(bit_manipulation): add property tests and invariant verification for get_bit (R24-T034) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added bitwise invariant tests in <code>tests/test_bit_manipulation.py</code> verifying that <code>get_bit(n, i)</code> accurately reflects powers-of-two decomposition and isolates individual bit indices across word boundaries.
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Bit masking operations require rigorous zero-index and boundary-index validation to prevent arithmetic shift overflows.
           </div>
         </div>
       </div>
 
-      <!-- PR 5 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T035</div>
+      <!-- PR 5: Task R24-T035 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T035</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/69" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/69" target="_blank">
               PR #69: test(data_structures): state isolation and fixture tests for Node and BTree (R24-T035) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added tests in <code>tests/test_data_structures.py</code> ensuring that instantiating multiple BTree nodes does not cause shared mutable state across child pointers.
           </div>
           <div class="pr-rationale">
@@ -1160,96 +1264,96 @@
         </div>
       </div>
 
-      <!-- PR 6 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T036</div>
+      <!-- PR 6: Task R24-T036 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T036</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/70" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/70" target="_blank">
               PR #70: refactor(tree_node): add TreeNode.is_leaf property to name repeated leaf-check expression (R24-T036) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Refactored <code>TreeNode</code> class to introduce an <code>@property is_leaf</code> encapsulating <code>self.left is None and self.right is None</code>; updated recursive traversal methods to utilize this property.
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Enhances code readability and maintainability while centralizing the definition of terminal leaf nodes for all tree traversal algorithms.
           </div>
         </div>
       </div>
 
-      <!-- PR 7 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T037</div>
+      <!-- PR 7: Task R24-T037 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T037</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/71" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/71" target="_blank">
               PR #71: docs(sorting): executable worked example and fixture tests for bogo_sort (R24-T037) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added an executable doctest trace in <code>algorithms/sorting/bogo_sort.py</code> detailing intermediate state transitions, and implemented deterministic seeded fixture tests in <code>tests/test_sorting.py</code>.
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Random algorithms require deterministic seed harnesses in test environments to eliminate test flakiness while clearly explaining algorithmic termination conditions.
           </div>
         </div>
       </div>
 
-      <!-- PR 8 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T038</div>
+      <!-- PR 8: Task R24-T038 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T038</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/72" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/72" target="_blank">
               PR #72: test(bit_manipulation): cover has_alternative_bit empty-input branch (R24-T038) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Created boundary coverage tests in <code>tests/test_bit_manipulation.py</code> evaluating <code>has_alternative_bit(0)</code> (vacuous True) alongside neighbor inputs like <code>6</code> (<code>0b110</code> -> False) and <code>5</code> (<code>0b101</code> -> True).
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Uncovered while-loop entry branches for zero-inputs represent common latent bugs in bit manipulation algorithms; test suite ensures 100% path coverage.
           </div>
         </div>
       </div>
 
-      <!-- PR 9 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T039</div>
+      <!-- PR 9: Task R24-T039 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T039</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/73" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/73" target="_blank">
               PR #73: test(matrix): rotate_clockwise fixtures and scaling measurement (R24-T039) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added correctness tests for <code>rotate_clockwise</code> in <code>tests/test_matrix.py</code> testing non-square rectangular matrices (2x3 to 3x2), 1x1, zeroes, immutability of input, and built an execution benchmark script for $N=256, 512, 1024$.
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> Many naive matrix rotations assume square $N \times N$ shapes; tests guarantee proper row/column dimension transposition and verify $\mathcal{O}(M \times N)$ element-visit scaling.
           </div>
         </div>
       </div>
 
-      <!-- PR 10 -->
-      <div class="apple-pr-row">
-        <div class="apple-task-pill">Task R24-T040</div>
+      <!-- PR 10: Task R24-T040 -->
+      <div class="apple-pr-entry">
+        <div class="apple-id-pill">Task R24-T040</div>
         <div>
-          <div class="apple-pr-topbar">
-            <a class="pr-headline" href="https://github.com/S-AI-Projects/algorithms/pull/64" target="_blank">
+          <div class="pr-meta-row">
+            <a class="pr-link-headline" href="https://github.com/S-AI-Projects/algorithms/pull/64" target="_blank">
               PR #64: test(string): add regression test and mutation check for multiply_strings (R24-T040) ›
             </a>
-            <span class="verified-badge">✓ GitHub Verified</span>
+            <span class="verified-pill">✓ GitHub Verified</span>
           </div>
-          <div class="pr-desc">
+          <div class="pr-body-desc">
             <strong>Code Modifications:</strong> Added multi-digit string multiplication tests in <code>tests/test_string.py</code> testing docstring anchor <code>('23', '23')</code>, neighbor cases <code>('23', '24')</code>, and verified that a seeded mutant bug in the inner accumulator loop is killed by the test suite (recorded alongside companion <a href="https://github.com/S-AI-Projects/algorithms/pull/63" target="_blank" style="color:var(--apple-blue);">PR #63</a>).
           </div>
-          <div class="pr-rationale">
+          <div class="pr-body-rationale">
             <strong>Technical Rationale:</strong> High-precision string arithmetic is prone to carry-over offset errors. Mutation testing proves that the test suite directly guards against real logic mistakes.
           </div>
         </div>
@@ -1266,159 +1370,159 @@
        ======================================================== -->
   <section class="apple-section" id="projects">
     <div class="section-intro">
-      <span class="apple-section-eyebrow">04 / Portfolio Showcase</span>
-      <h2 class="apple-section-title">Featured Projects.</h2>
-      <p class="apple-section-subtitle">Architectural overviews of original engineering work, systems design, and applied models.</p>
+      <span class="section-eyebrow">04 / Portfolio Showcase</span>
+      <h2 class="section-headline">4. Featured Projects.</h2>
+      <p class="section-subheadline">Architectural overviews of original engineering work, systems design, and applied models.</p>
     </div>
 
-    <div class="apple-projects-grid">
+    <div class="apple-projects-gallery">
 
       <!-- Project 1: Vakeel-Desk -->
-      <div class="project-showcase">
+      <div class="project-apple-tile">
         <div>
-          <div class="project-header-bar">
-            <span class="project-apple-title">Vakeel Desk</span>
-            <span class="verified-badge">Legal AI Workspace</span>
+          <div class="project-tile-top">
+            <span class="project-big-name">Vakeel Desk</span>
+            <span class="verified-pill">Legal AI Workspace</span>
           </div>
-          <p class="project-apple-summary">
+          <p class="project-tagline">
             Private, self-hosted AI workspace designed to streamline case management and client documentation for legal practitioners.
           </p>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">1. Problem Statement</span>
-            <div class="spec-body">Lawyers handle sensitive, confidential client case files that cannot be uploaded to public third-party cloud LLMs due to professional privilege and data compliance regulations. Manual extraction of parties, courts, and case numbers is time-consuming and error-prone.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">1. Problem Statement</span>
+            <div class="spec-text">Lawyers handle sensitive, confidential client case files that cannot be uploaded to public third-party cloud LLMs due to professional privilege and data compliance regulations. Manual extraction of parties, courts, and case numbers is time-consuming and error-prone.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">2. Solution Architecture</span>
-            <div class="spec-body">Engineered a client-first application that connects to on-premise Gemma 4 open-weight model endpoints (<code>/ask</code>, <code>/extract</code>, <code>/anonymize</code>). Implements local case record parsing, localStorage data persistence, and a mandatory human-in-the-loop anonymization preview before sharing records.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">2. Solution Architecture</span>
+            <div class="spec-text">Engineered a client-first application that connects to on-premise Gemma 4 open-weight model endpoints (<code>/ask</code>, <code>/extract</code>, <code>/anonymize</code>). Implements local case record parsing, localStorage data persistence, and a mandatory human-in-the-loop anonymization preview before sharing records.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">3. Tech Stack Used</span>
-            <div class="spec-body">Vanilla JavaScript (ES6+), HTML5, CSS3, Gemma 4 Local Model Endpoints, LocalStorage API.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">3. Tech Stack Used</span>
+            <div class="spec-text">Vanilla JavaScript (ES6+), HTML5, CSS3, Gemma 4 Local Model Endpoints, LocalStorage API.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">4. Individual Contribution</span>
-            <div class="spec-body">Contributed client-side search logic, regex-based mock entity redaction filters, and document management views during NST Hacktoberfest 2026.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">4. Individual Contribution</span>
+            <div class="spec-text">Contributed client-side search logic, regex-based mock entity redaction filters, and document management views during NST Hacktoberfest 2026.</div>
           </div>
         </div>
 
-        <div class="project-cta-bar">
-          <a class="apple-btn apple-btn-secondary" href="https://github.com/ritvikvangapalli/Vakeel-Desk" target="_blank">Student Repository ›</a>
-          <a class="apple-btn apple-btn-secondary" href="https://github.com/muqeetshaikh/Vakeel-Desk/pull/1" target="_blank">Submitted PR #1 ›</a>
+        <div class="project-action-row">
+          <a class="apple-btn-outline" href="https://github.com/ritvikvangapalli/Vakeel-Desk" target="_blank">Student Repository ›</a>
+          <a class="apple-btn-outline" href="https://github.com/muqeetshaikh/Vakeel-Desk/pull/1" target="_blank">Submitted PR #1 ›</a>
         </div>
       </div>
 
       <!-- Project 2: Varanasi Perplexity Explorer -->
-      <div class="project-showcase">
+      <div class="project-apple-tile">
         <div>
-          <div class="project-header-bar">
-            <span class="project-apple-title">Varanasi: Perplexity Chronicle</span>
-            <span class="verified-badge">In-Browser Transformers</span>
+          <div class="project-tile-top">
+            <span class="project-big-name">Varanasi: Perplexity Chronicle</span>
+            <span class="verified-pill">In-Browser Transformers</span>
           </div>
-          <p class="project-apple-summary">
+          <p class="project-tagline">
             In-browser language model perplexity analyzer and probability oracle inspired by S. S. Rajamouli's cinematic Varanasi aesthetic.
           </p>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">1. Problem Statement</span>
-            <div class="spec-body">Students frequently struggle to comprehend how autoregressive language models calculate token probabilities and perplexity scores $\left(\prod 1/P_i\right)^{1/N}$ because the mathematical process is hidden behind opaque cloud APIs.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">1. Problem Statement</span>
+            <div class="spec-text">Students frequently struggle to comprehend how autoregressive language models calculate token probabilities and perplexity scores $\left(\prod 1/P_i\right)^{1/N}$ because the mathematical process is hidden behind opaque cloud APIs.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">2. Solution Architecture</span>
-            <div class="spec-body">Executes quantized DistilGPT-2 entirely client-side via WebAssembly and ONNX Runtime. Computes logSoftmax probability distributions for each token, displays inverse weights, computes geometric mean perplexity, and features a Web Audio API synthesized temple bell harmonic oscillator.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">2. Solution Architecture</span>
+            <div class="spec-text">Executes quantized DistilGPT-2 entirely client-side via WebAssembly and ONNX Runtime. Computes logSoftmax probability distributions for each token, displays inverse weights, computes geometric mean perplexity, and features a Web Audio API synthesized temple bell harmonic oscillator.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">3. Tech Stack Used</span>
-            <div class="spec-body">Hugging Face Transformers.js (ONNX Runtime Web), Vanilla JavaScript, Web Audio API, HTML5 Canvas Particle Engine.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">3. Tech Stack Used</span>
+            <div class="spec-text">Hugging Face Transformers.js (ONNX Runtime Web), Vanilla JavaScript, Web Audio API, HTML5 Canvas Particle Engine.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">4. Individual Contribution</span>
-            <div class="spec-body">Solo Creator — Implemented client-side transformer execution, token extraction, logSoftmax probability mathematics, procedural sound synthesis, and Rajamouli-inspired visual styling.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">4. Individual Contribution</span>
+            <div class="spec-text">Solo Creator — Implemented client-side transformer execution, token extraction, logSoftmax probability mathematics, procedural sound synthesis, and Rajamouli-inspired visual styling.</div>
           </div>
         </div>
 
-        <div class="project-cta-bar">
-          <a class="apple-btn apple-btn-secondary" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer" target="_blank">GitHub Repository ›</a>
+        <div class="project-action-row">
+          <a class="apple-btn-outline" href="https://github.com/ritvikvangapalli/varanasi-perplexity-explorer" target="_blank">GitHub Repository ›</a>
         </div>
       </div>
 
       <!-- Project 3: Mini Google 1998 -->
-      <div class="project-showcase">
+      <div class="project-apple-tile">
         <div>
-          <div class="project-header-bar">
-            <span class="project-apple-title">Mini Google 1998</span>
-            <span class="verified-badge">AI Lab Search Engine</span>
+          <div class="project-tile-top">
+            <span class="project-big-name">Mini Google 1998</span>
+            <span class="verified-pill">AI Lab Search Engine</span>
           </div>
-          <p class="project-apple-summary">
+          <p class="project-tagline">
             Comparative search engine demonstration contrasting pre-1998 term-frequency ranking against Google 1998 PageRank.
           </p>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">1. Problem Statement</span>
-            <div class="spec-body">Early search engines relied strictly on raw keyword density, allowing spammers to manipulate rankings by repeating target words 50+ times in hidden text and meta tags.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">1. Problem Statement</span>
+            <div class="spec-text">Early search engines relied strictly on raw keyword density, allowing spammers to manipulate rankings by repeating target words 50+ times in hidden text and meta tags.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">2. Solution Architecture</span>
-            <div class="spec-body">Implements side-by-side comparative algorithms: (1) Pre-1998 term-frequency ranking, and (2) Google 1998 PageRank using stochastic Random Surfer power iterations ($d=0.85$) coupled with logarithmic term dampening, dwell time retention multipliers, and bad-report downranking. Includes a live 500-step Monte Carlo surfer animation.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">2. Solution Architecture</span>
+            <div class="spec-text">Implements side-by-side comparative algorithms: (1) Pre-1998 term-frequency ranking, and (2) Google 1998 PageRank using stochastic Random Surfer power iterations ($d=0.85$) coupled with logarithmic term dampening, dwell time retention multipliers, and bad-report downranking. Includes a live 500-step Monte Carlo surfer animation.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">3. Tech Stack Used</span>
-            <div class="spec-body">Pure Vanilla JavaScript, Graph Linear Algebra Iterations, HTML5, Vintage 1998 CSS.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">3. Tech Stack Used</span>
+            <div class="spec-text">Pure Vanilla JavaScript, Graph Linear Algebra Iterations, HTML5, Vintage 1998 CSS.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">4. Individual Contribution</span>
-            <div class="spec-body">Solo Creator — Engineered the web graph adjacency matrix, stochastic surfer simulator, anti-spam heuristics, and comparative UI.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">4. Individual Contribution</span>
+            <div class="spec-text">Solo Creator — Engineered the web graph adjacency matrix, stochastic surfer simulator, anti-spam heuristics, and comparative UI.</div>
           </div>
         </div>
 
-        <div class="project-cta-bar">
-          <a class="apple-btn apple-btn-secondary" href="https://github.com/ritvikvangapalli/mini-google" target="_blank">GitHub Repository ›</a>
+        <div class="project-action-row">
+          <a class="apple-btn-outline" href="https://github.com/ritvikvangapalli/mini-google" target="_blank">GitHub Repository ›</a>
         </div>
       </div>
 
       <!-- Project 4: LLM Pipeline Explorer -->
-      <div class="project-showcase">
+      <div class="project-apple-tile">
         <div>
-          <div class="project-header-bar">
-            <span class="project-apple-title">LLM Pipeline Explorer</span>
-            <span class="verified-badge">AI Architecture Visualizer</span>
+          <div class="project-tile-top">
+            <span class="project-big-name">LLM Pipeline Explorer</span>
+            <span class="verified-pill">AI Architecture Visualizer</span>
           </div>
-          <p class="project-apple-summary">
+          <p class="project-tagline">
             Interactive visualizer breaking down the black-box stages of generative language model inference pipelines.
           </p>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">1. Problem Statement</span>
-            <div class="spec-body">Generative AI inference is often viewed as a single monolithic block rather than discrete decomposed stages of tokenization, embedding projection, multi-head attention, and sampling.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">1. Problem Statement</span>
+            <div class="spec-text">Generative AI inference is often viewed as a single monolithic block rather than discrete decomposed stages of tokenization, embedding projection, multi-head attention, and sampling.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">2. Solution Architecture</span>
-            <div class="spec-body">Deconstructs LLM inference into interactive visual stages: Byte-Pair Encoding tokenization, embedding vector lookup, attention activation maps, and probability sampling controls (greedy, temperature, and top-k filtering).</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">2. Solution Architecture</span>
+            <div class="spec-text">Deconstructs LLM inference into interactive visual stages: Byte-Pair Encoding tokenization, embedding vector lookup, attention activation maps, and probability sampling controls (greedy, temperature, and top-k filtering).</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">3. Tech Stack Used</span>
-            <div class="spec-body">JavaScript (ES6+), HTML5, CSS3, Vector Graphics & Matrix Visualizers.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">3. Tech Stack Used</span>
+            <div class="spec-text">JavaScript (ES6+), HTML5, CSS3, Vector Graphics & Matrix Visualizers.</div>
           </div>
 
-          <div class="apple-spec-block">
-            <span class="spec-head">4. Individual Contribution</span>
-            <div class="spec-body">Architected the stage-by-stage visual progression and parameter slider controls.</div>
+          <div class="apple-spec-row">
+            <span class="spec-eyebrow">4. Individual Contribution</span>
+            <div class="spec-text">Architected the stage-by-stage visual progression and parameter slider controls.</div>
           </div>
         </div>
 
-        <div class="project-cta-bar">
-          <a class="apple-btn apple-btn-secondary" href="https://github.com/ritvikvangapalli/llm-pipeline-explorer" target="_blank">GitHub Repository ›</a>
+        <div class="project-action-row">
+          <a class="apple-btn-outline" href="https://github.com/ritvikvangapalli/llm-pipeline-explorer" target="_blank">GitHub Repository ›</a>
         </div>
       </div>
 
@@ -1433,47 +1537,49 @@
        ======================================================== -->
   <section class="apple-section" id="education">
     <div class="section-intro">
-      <span class="apple-section-eyebrow">05 / Credentials</span>
-      <h2 class="apple-section-title">Education & Achievements.</h2>
-      <p class="apple-section-subtitle">Academic degrees and verified competitive achievements with external links.</p>
+      <span class="section-eyebrow">05 / Credentials</span>
+      <h2 class="section-headline">5. Education & Achievements.</h2>
+      <p class="section-subheadline">Academic degrees and verified competitive achievements with external links.</p>
     </div>
 
-    <div class="apple-split-grid">
+    <div class="apple-credentials-row">
 
       <!-- Education Box -->
-      <div class="apple-info-card">
-        <div class="card-h3">
+      <div class="apple-credential-card">
+        <div class="card-header-label">
           <span>🎓 Academic Background</span>
         </div>
-        <div class="timeline-entry">
-          <div class="entry-title">Bachelor of Technology (B.Tech) in CS & Artificial Intelligence</div>
-          <div class="entry-meta">Newton School of Technology &bull; Ajeenkya DY Patil University (ADYPU), Pune</div>
-          <p class="entry-desc">
-            <strong>Duration:</strong> 2026 – May 2030 (Expected)<br>
-            <strong>Current Academic Standing:</strong> 1st Year Undergraduate<br>
-            <strong>Core Coursework:</strong> Software & AI (S&AI), Data Structures & Algorithms, Object-Oriented Programming, Discrete Mathematics.
+        <div class="credential-item">
+          <div class="item-bold-title">Bachelor of Technology (B.Tech) in CS & Artificial Intelligence</div>
+          <div class="item-sub-meta">Newton School of Technology &bull; Ajeenkya DY Patil University (ADYPU), Pune</div>
+          <p class="item-desc-text">
+            <strong>URN:</strong> <span style="font-family:var(--font-code); color:var(--apple-blue);">e26b07f0774</span><br>
+            <strong>Batch:</strong> Ramanujan &bull; <strong>Lab:</strong> Mocktheta<br>
+            <strong>Duration:</strong> 2026 – May 2030 (Expected Graduation)<br>
+            <strong>Current Standing:</strong> 1st Year Undergraduate<br>
+            <strong>Core Subjects:</strong> Software & AI (S&AI), Data Structures & Algorithms, Object-Oriented Programming, Discrete Mathematics.
           </p>
         </div>
       </div>
 
       <!-- Achievements Box -->
-      <div class="apple-info-card">
-        <div class="card-h3">
+      <div class="apple-credential-card">
+        <div class="card-header-label">
           <span>🏆 Verified Accomplishments</span>
         </div>
-        <div class="timeline-entry">
-          <div class="entry-title">NST Hacktoberfest 2026 Participant & Contributor</div>
-          <div class="entry-meta">October 2026 &bull; Open-Source Contribution</div>
-          <p class="entry-desc">
+        <div class="credential-item">
+          <div class="item-bold-title">NST Hacktoberfest 2026 Participant & Contributor</div>
+          <div class="item-sub-meta">October 2026 &bull; Open-Source Contribution</div>
+          <p class="item-desc-text">
             Contributed to the open-source legal AI workspace <strong>Vakeel Desk</strong>, a specialized workflow management tool designed to streamline case tracking, client documentation, and on-device record anonymization for legal professionals.
           </p>
           <div style="margin-top:10px;">
-            <a class="apple-text-link" href="https://github.com/muqeetshaikh/Vakeel-Desk/pull/1" target="_blank">
+            <a class="apple-arrow-link" href="https://github.com/muqeetshaikh/Vakeel-Desk/pull/1" target="_blank">
               🔗 Verify Proof: Merged/Submitted Pull Request #1 on Vakeel-Desk ›
             </a>
           </div>
           <div style="margin-top:6px;">
-            <a class="apple-text-link" href="https://github.com/ritvikvangapalli/Vakeel-Desk" target="_blank">
+            <a class="apple-arrow-link" href="https://github.com/ritvikvangapalli/Vakeel-Desk" target="_blank">
               📂 Verify Proof: Student Public Repository &bull; ritvikvangapalli/Vakeel-Desk ›
             </a>
           </div>
@@ -1490,37 +1596,37 @@
        ======================================================== -->
   <section class="apple-section" id="contact">
     <div class="section-intro">
-      <span class="apple-section-eyebrow">06 / Connectivity</span>
-      <h2 class="apple-section-title">Get in Touch.</h2>
-      <p class="apple-section-subtitle">Verified professional channels matching official course submission identities.</p>
+      <span class="section-eyebrow">06 / Connect</span>
+      <h2 class="section-headline">6. Professional Contact.</h2>
+      <p class="section-subheadline">Verified channels matching official course submission identities.</p>
     </div>
 
-    <div class="apple-contact-shelf">
+    <div class="apple-contact-grid">
 
       <!-- Email -->
       <a class="apple-contact-tile" href="mailto:ritvik.vangapalli@gmail.com">
-        <div class="contact-glyph">✉️</div>
-        <div class="contact-content">
-          <span class="contact-type">Professional Email</span>
-          <span class="contact-val">ritvik.vangapalli@gmail.com</span>
+        <div class="contact-icon-box">✉️</div>
+        <div class="contact-text-box">
+          <span class="contact-type-label">Professional Email</span>
+          <span class="contact-text-value">ritvik.vangapalli@gmail.com</span>
         </div>
       </a>
 
       <!-- GitHub -->
       <a class="apple-contact-tile" href="https://github.com/ritvikvangapalli" target="_blank" rel="noopener noreferrer">
-        <div class="contact-glyph">🐙</div>
-        <div class="contact-content">
-          <span class="contact-type">GitHub Profile (Course Matches)</span>
-          <span class="contact-val">github.com/ritvikvangapalli</span>
+        <div class="contact-icon-box">🐙</div>
+        <div class="contact-text-box">
+          <span class="contact-type-label">GitHub Profile (Verified Course Match)</span>
+          <span class="contact-text-value">github.com/ritvikvangapalli</span>
         </div>
       </a>
 
       <!-- LinkedIn -->
       <a class="apple-contact-tile" href="https://www.linkedin.com/in/ritvik-vangapalli-349851452/" target="_blank" rel="noopener noreferrer">
-        <div class="contact-glyph">💼</div>
-        <div class="contact-content">
-          <span class="contact-type">LinkedIn Profile</span>
-          <span class="contact-val">ritvik-vangapalli-349851452</span>
+        <div class="contact-icon-box">💼</div>
+        <div class="contact-text-box">
+          <span class="contact-type-label">LinkedIn Profile</span>
+          <span class="contact-text-value">ritvik-vangapalli-349851452</span>
         </div>
       </a>
 
@@ -1529,15 +1635,22 @@
 
 </main>
 
-<footer class="apple-footer">
+<!-- Apple Global Footer -->
+<footer class="apple-global-footer">
   <div class="container">
-    <div class="footer-copyright">Copyright © 2026 Ritvik Vangapalli. All rights reserved.</div>
-    <div>S&AI Academic Project Portfolio &bull; Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</div>
-    <div style="margin-top:6px; color:#515154;">Engineered with Apple Human Interface Guidelines aesthetic &bull; Fully static, accessible without authentication.</div>
+    <div class="footer-legal-row">Copyright © 2026 Ritvik Vangapalli. All rights reserved.</div>
+    <div>
+      S&AI Academic Project Portfolio &bull; URN: <span style="font-family:var(--font-code); color:#86868b;">e26b07f0774</span> &bull; Batch: Ramanujan &bull; Lab: Mocktheta
+    </div>
+    <div style="margin-top:4px;">
+      Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune
+    </div>
+    <div class="footer-sub-legal" style="margin-top:8px;">
+      Designed in the Apple Human Interface Guidelines Dark Aesthetic &bull; 100% Static & Accessible without Login.
+    </div>
   </div>
 </footer>
 
-<!-- Parallax & Scroll Animation Handler -->
 <script>
 window.addEventListener("scroll", () => {
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
