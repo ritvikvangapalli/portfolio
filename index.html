@@ -3,23 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ritvik Vangapalli — S&AI Academic & Engineering Portfolio</title>
+<title>Ritvik Vangapalli — Software & AI Engineering Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ========================================================
-     AUTHENTIC CURRENT APPLE WEBSITE DESIGN SYSTEM (2024-2026)
+     AUTHENTIC APPLE DESIGN SYSTEM (Cupertino Dark 2024-2026)
      ======================================================== */
   :root {
     --apple-bg: #000000;
-    --apple-nav-bg: rgba(0, 0, 0, 0.8);
-    --apple-subnav-bg: rgba(22, 22, 23, 0.8);
+    --apple-nav-bg: rgba(0, 0, 0, 0.82);
     --apple-card: #161617;
-    --apple-card-secondary: #1d1d1f;
-    --apple-card-hover: #222225;
+    --apple-card-hover: #1f1f22;
     --apple-border: rgba(255, 255, 255, 0.08);
-    --apple-border-strong: rgba(255, 255, 255, 0.16);
+    --apple-border-strong: rgba(255, 255, 255, 0.18);
     --apple-blue: #2997ff;
     --apple-blue-btn: #0071e3;
     --apple-blue-btn-hover: #0077ed;
@@ -28,7 +26,6 @@
     --apple-text-darkgray: #6e6e73;
     --apple-green: #30d158;
     --apple-purple: #bf5af2;
-    --apple-amber: #ff9f0a;
     --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
     --font-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
   }
@@ -52,16 +49,21 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    position: relative;
   }
 
-  /* Apple Scroll Indicator */
+  /* ========================================================
+     PROMINENT SCROLL MECHANICS & PARALLAX
+     ======================================================== */
+  /* Top Scroll Indicator with glowing gradient */
   #scrollProgress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 2.5px;
+    height: 3.5px;
     width: 100%;
-    background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158);
+    background: linear-gradient(90deg, #2997ff 0%, #bf5af2 50%, #30d158 100%);
+    box-shadow: 0 0 12px rgba(41, 151, 255, 0.6);
     transform-origin: 0 50%;
     transform: scaleX(0);
     z-index: 10000;
@@ -75,6 +77,46 @@
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
+  }
+
+  /* Parallax Floating Stars / Dust Canvas */
+  #parallaxCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
+  }
+
+  /* Dynamic Mesh Glow in Background */
+  .apple-mesh-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    background: 
+      radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.12) 0%, transparent 60%),
+      radial-gradient(circle at 85% 35%, rgba(191, 90, 242, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 15% 70%, rgba(48, 209, 88, 0.06) 0%, transparent 55%);
+    transition: transform 0.1s ease-out;
+  }
+
+  /* View-Driven Scroll Reveal Animation */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(42px) scale(0.985);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
   /* Apple Global Navigation Bar (44px) */
@@ -127,18 +169,18 @@
     letter-spacing: -0.01em;
     transition: color 0.2s ease;
   }
-  .global-nav-links a:hover {
+  .global-nav-links a:hover, .global-nav-links a.active {
     color: var(--apple-text-white);
   }
 
-  /* Secondary Sticky Product Subnav (like iPhone Pro / Mac) */
+  /* Secondary Sticky Subnav (52px) */
   nav.sub-nav {
     position: sticky;
     top: 44px;
     z-index: 990;
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
-    background: rgba(22, 22, 23, 0.82);
+    background: rgba(22, 22, 23, 0.85);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     height: 52px;
     display: flex;
@@ -154,11 +196,21 @@
     justify-content: space-between;
   }
   .sub-nav-title {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 600;
     color: #ffffff;
     letter-spacing: -0.02em;
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sub-nav-title .scroll-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--apple-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--apple-green);
   }
   .sub-nav-badges {
     display: flex;
@@ -172,7 +224,7 @@
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: var(--apple-text-white);
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 980px;
     letter-spacing: 0.02em;
   }
@@ -182,19 +234,17 @@
     color: var(--apple-blue);
   }
 
-  /* Layout Container */
   .container {
     max-width: 1024px;
     margin: 0 auto;
     padding: 0 22px;
     position: relative;
+    z-index: 2;
   }
 
-  /* ========================================================
-     APPLE HERO SECTION: CURRENT IPHONE / M4 MAC STYLE
-     ======================================================== */
+  /* Hero Section */
   section.apple-hero {
-    padding: 95px 0 85px;
+    padding: 100px 0 85px;
     text-align: center;
     position: relative;
   }
@@ -220,7 +270,7 @@
     -webkit-text-fill-color: transparent;
   }
   .hero-headline {
-    font-size: clamp(24px, 3.8vw, 36px);
+    font-size: clamp(23px, 3.8vw, 34px);
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--apple-text-gray);
@@ -262,7 +312,6 @@
     letter-spacing: -0.015em;
   }
 
-  /* Apple CTA Buttons */
   .apple-cta-bar {
     display: flex;
     flex-wrap: wrap;
@@ -315,13 +364,11 @@
     gap: 4px;
     transition: color 0.2s ease;
   }
-  .apple-arrow-link:hover {
-    text-decoration: underline;
-  }
+  .apple-arrow-link:hover { text-decoration: underline; }
 
-  /* Section Framing */
+  /* Sections */
   section.apple-section {
-    padding: 90px 0;
+    padding: 95px 0;
     border-top: 1px solid var(--apple-border);
   }
   .section-intro {
@@ -351,7 +398,7 @@
     line-height: 1.5;
   }
 
-  /* Apple Bento Container */
+  /* Bento Cards */
   .apple-bento-card {
     background: var(--apple-card);
     border: 1px solid var(--apple-border);
@@ -365,7 +412,7 @@
     transform: translateY(-3px);
   }
 
-  /* Section 1: About Me */
+  /* About Me Text */
   .about-text-statement {
     font-size: 20px;
     line-height: 1.6;
@@ -405,7 +452,7 @@
     color: #ffffff;
   }
 
-  /* Section 2: Skills Bento Shelf */
+  /* Skills Shelf */
   .skills-shelf {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -424,7 +471,7 @@
   .skill-tile:hover {
     border-color: var(--apple-border-strong);
     background: var(--apple-card-hover);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
   .tile-title {
     font-size: 18px;
@@ -476,7 +523,7 @@
     border-radius: 980px;
   }
 
-  /* Section 3: S&AI Course Repository Header & Tech Specs Stack */
+  /* S&AI Course Repositories & Tech Specs Stack */
   .apple-repo-spotlight {
     background: linear-gradient(135deg, rgba(29, 29, 31, 0.95) 0%, rgba(22, 22, 23, 0.98) 100%);
     border: 1px solid var(--apple-border-strong);
@@ -511,11 +558,8 @@
     align-items: center;
     gap: 6px;
   }
-  .spotlight-repo-name:hover {
-    color: var(--apple-blue);
-  }
+  .spotlight-repo-name:hover { color: var(--apple-blue); }
 
-  /* Metrics Shelf */
   .metrics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -543,7 +587,6 @@
     font-weight: 500;
   }
 
-  /* Apple PR Stack */
   .pr-accordion-stack {
     display: flex;
     flex-direction: column;
@@ -564,6 +607,7 @@
     border-color: rgba(41, 151, 255, 0.5);
     background: var(--apple-card-hover);
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
   }
   .apple-id-pill {
     background: rgba(41, 151, 255, 0.12);
@@ -626,7 +670,7 @@
     line-height: 1.5;
   }
 
-  /* Section 4: Projects */
+  /* Projects Gallery */
   .apple-projects-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(470px, 1fr));
@@ -700,7 +744,7 @@
     gap: 12px;
   }
 
-  /* Section 5: Education & Credentials */
+  /* Education & Credentials */
   .apple-credentials-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -749,7 +793,7 @@
     line-height: 1.6;
   }
 
-  /* Section 6: Contact Shelf */
+  /* Contact Shelf */
   .apple-contact-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -832,21 +876,23 @@
 <body>
 
 <div id="scrollProgress"></div>
+<canvas id="parallaxCanvas"></canvas>
+<div class="apple-mesh-bg" id="meshBg"></div>
 
-<!-- 1. Apple Global Nav (44px) -->
+<!-- 1. Apple Global Navigation Bar (44px) -->
 <header class="global-nav">
   <div class="global-nav-inner">
     <a href="#hero" class="apple-logo-link" title="Ritvik Vangapalli Portfolio">
       <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.69-7.85-12-14.43-5.65-8.59-10.13-18.49-13.43-29.7-3.3-11.22-4.96-22.18-4.96-32.89 0-14.89 3.65-27.12 10.96-36.68 7.3-9.56 16.59-14.44 27.87-14.64 4.58 0 9.87 1.25 15.86 3.75 6 2.5 10.1 3.82 12.3 3.97 1.63-.15 5.75-1.46 12.37-3.92 6.62-2.46 12.01-3.6 16.18-3.41 12.56.6 22.75 5.17 30.58 13.72-10.9 6.57-16.23 15.65-16 27.24.27 9.17 3.74 16.89 10.42 23.16 6.68 6.27 14.77 9.87 24.26 10.8-2.3 7.02-5.18 14.18-8.64 21.48zm-32.33-108.9c0-6.72 2.45-13.06 7.36-18.03 4.9-4.96 11.02-8.08 18.34-9.33.22 1.48.33 2.91.33 4.29 0 6.62-2.57 13.06-7.7 18.33-5.14 5.27-11.23 8.3-18.28 9.09-.05-1.45-.05-2.89-.05-4.35z"/></svg>
       <span style="font-size:13px; font-weight:600;">Ritvik Vangapalli</span>
     </a>
-    <ul class="global-nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contributions">S&AI Contributions</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <ul class="global-nav-links" id="globalNavLinks">
+      <li><a href="#about" class="nav-spy">About</a></li>
+      <li><a href="#skills" class="nav-spy">Skills</a></li>
+      <li><a href="#contributions" class="nav-spy">S&AI Contributions</a></li>
+      <li><a href="#projects" class="nav-spy">Projects</a></li>
+      <li><a href="#education" class="nav-spy">Education</a></li>
+      <li><a href="#contact" class="nav-spy">Contact</a></li>
     </ul>
   </div>
 </header>
@@ -854,7 +900,9 @@
 <!-- 2. Apple Secondary Product Sub-Nav (Sticky 52px) -->
 <nav class="sub-nav">
   <div class="sub-nav-inner">
-    <a href="#hero" class="sub-nav-title">Ritvik Vangapalli</a>
+    <a href="#hero" class="sub-nav-title">
+      <span class="scroll-dot"></span> Ritvik Vangapalli
+    </a>
     <div class="sub-nav-badges">
       <span class="apple-tag-pill accent">URN: e26b07f0774</span>
       <span class="apple-tag-pill">Batch: Ramanujan</span>
@@ -907,18 +955,16 @@
   </section>
 
   <!-- ========================================================
-       SECTION 1: ABOUT ME (1 Mark)
-       Requirements: 3-5 sentences detailing degree, year,
-       technical focus, and professional objectives.
+       SECTION 1: ABOUT ME
        ======================================================== -->
   <section class="apple-section" id="about">
     <div class="section-intro">
-      <span class="section-eyebrow">01 / Profile Overview</span>
-      <h2 class="section-headline">1. About Me.</h2>
+      <span class="section-eyebrow">01 / Profile</span>
+      <h2 class="section-headline">About Me.</h2>
       <p class="section-subheadline">Degree program, current academic standing, technical focus, and career objectives.</p>
     </div>
 
-    <div class="apple-bento-card">
+    <div class="apple-bento-card scroll-reveal">
       <p class="about-text-statement">
         My name is <span class="apple-pill-highlight">Ritvik Vangapalli</span> (URN: <span class="apple-pill-highlight" style="font-family:var(--font-code);">e26b07f0774</span>), a first-year undergraduate pursuing a <span class="apple-pill-highlight">B.Tech in Computer Science and Artificial Intelligence</span> in Batch <span class="apple-pill-highlight">Ramanujan</span> (Lab: <span class="apple-pill-highlight">Mocktheta</span>) at the <span class="apple-pill-highlight">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</span> (Class of 2030). My technical focus is centered on <span class="apple-pill-highlight">core Python algorithmic development</span>, rigorous test-driven verification suites (unit, boundary, and mutation testing), and rapid full-stack prototyping leveraging AI-assisted workflows ("vibe coding"). I am actively preparing for <span class="apple-pill-highlight">Software Engineering & AI Intern</span> positions where I can bridge algorithmic rigor with intelligent client-side systems.
       </p>
@@ -953,21 +999,19 @@
   </section>
 
   <!-- ========================================================
-       SECTION 2: SKILLS (1.5 Marks)
-       Requirements: Categorized technical skills. Each entry
-       MUST link directly to relevant project code or PRs.
+       SECTION 2: SKILLS
        ======================================================== -->
   <section class="apple-section" id="skills">
     <div class="section-intro">
       <span class="section-eyebrow">02 / Technical Stack</span>
-      <h2 class="section-headline">2. Skills. Proven in Code.</h2>
-      <p class="section-subheadline">Categorized technical competencies. Every single skill is backed by a direct link to applied pull requests and repositories.</p>
+      <h2 class="section-headline">Skills & Applied Code.</h2>
+      <p class="section-subheadline">Categorized technical competencies. Every single skill links directly to applied pull requests and code repositories.</p>
     </div>
 
     <div class="skills-shelf">
 
       <!-- Bento 1: Core Python -->
-      <div class="skill-tile">
+      <div class="skill-tile scroll-reveal">
         <div>
           <div class="tile-title">
             <span>🐍 Core Programming (Hands-On)</span>
@@ -999,7 +1043,7 @@
       </div>
 
       <!-- Bento 2: Testing & QA -->
-      <div class="skill-tile">
+      <div class="skill-tile scroll-reveal">
         <div>
           <div class="tile-title">
             <span>🧪 Software Testing & QA Verification</span>
@@ -1027,7 +1071,7 @@
       </div>
 
       <!-- Bento 3: AI-Assisted Vibe Coding -->
-      <div class="skill-tile">
+      <div class="skill-tile scroll-reveal">
         <div>
           <div class="tile-title">
             <span>⚡ AI-Assisted Engineering ("Vibe Coding")</span>
@@ -1055,7 +1099,7 @@
       </div>
 
       <!-- Bento 4: AI & Neural Inference -->
-      <div class="skill-tile">
+      <div class="skill-tile scroll-reveal">
         <div>
           <div class="tile-title">
             <span>🧠 AI & In-Browser Inference</span>
@@ -1083,7 +1127,7 @@
       </div>
 
       <!-- Bento 5: Version Control -->
-      <div class="skill-tile">
+      <div class="skill-tile scroll-reveal">
         <div>
           <div class="tile-title">
             <span>🛠️ Git & Open-Source Workflows</span>
@@ -1110,22 +1154,19 @@
   </section>
 
   <!-- ========================================================
-       SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (3 Marks)
-       Rubric: Name of S&AI-Projects repository alongside direct
-       hyper-links to ALL submitted pull requests. Task ID, code
-       modifications, and technical rationale required for each.
+       SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS
        ======================================================== -->
   <section class="apple-section" id="contributions">
     <div class="section-intro">
-      <span class="section-eyebrow">03 / Core Coursework (Highest Weight: 3 Marks)</span>
-      <h2 class="section-headline">3. S&AI Open-Source Contributions.</h2>
+      <span class="section-eyebrow">03 / Open Source Contributions</span>
+      <h2 class="section-headline">S&AI Open-Source Contributions.</h2>
       <p class="section-subheadline">
         Original production contributions submitted during the Software & AI course. Verified against official GitHub records.
       </p>
     </div>
 
     <!-- Apple Showcase Repo Header -->
-    <div class="apple-repo-spotlight">
+    <div class="apple-repo-spotlight scroll-reveal">
       <div class="spotlight-left">
         <span class="spotlight-label">Official Upstream Course Repository</span>
         <a class="spotlight-repo-name" href="https://github.com/S-AI-Projects/algorithms" target="_blank">
@@ -1148,21 +1189,21 @@
 
     <!-- Stat Highlights -->
     <div class="metrics-grid">
-      <div class="metric-card">
+      <div class="metric-card scroll-reveal">
         <div class="metric-large">10 / 10</div>
         <div class="metric-caption">Tasks Completed & Documented</div>
       </div>
-      <div class="metric-card">
+      <div class="metric-card scroll-reveal">
         <div class="metric-large">11</div>
         <div class="metric-caption">Total GitHub Pull Requests</div>
       </div>
-      <div class="metric-card">
+      <div class="metric-card scroll-reveal">
         <div class="metric-large">100%</div>
         <div class="metric-caption">Active Hyperlink Integrity</div>
       </div>
-      <div class="metric-card">
-        <div class="metric-large">3.0 / 3.0</div>
-        <div class="metric-caption">Maximum Mark Target</div>
+      <div class="metric-card scroll-reveal">
+        <div class="metric-large">Algorithms</div>
+        <div class="metric-caption">Core Production Track</div>
       </div>
     </div>
 
@@ -1170,7 +1211,7 @@
     <div class="pr-accordion-stack">
 
       <!-- PR 1: Task R24-T031 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T031</div>
         <div>
           <div class="pr-meta-row">
@@ -1189,7 +1230,7 @@
       </div>
 
       <!-- PR 2: Task R24-T032 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T032</div>
         <div>
           <div class="pr-meta-row">
@@ -1208,7 +1249,7 @@
       </div>
 
       <!-- PR 3: Task R24-T033 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T033</div>
         <div>
           <div class="pr-meta-row">
@@ -1227,7 +1268,7 @@
       </div>
 
       <!-- PR 4: Task R24-T034 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T034</div>
         <div>
           <div class="pr-meta-row">
@@ -1246,7 +1287,7 @@
       </div>
 
       <!-- PR 5: Task R24-T035 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T035</div>
         <div>
           <div class="pr-meta-row">
@@ -1265,7 +1306,7 @@
       </div>
 
       <!-- PR 6: Task R24-T036 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T036</div>
         <div>
           <div class="pr-meta-row">
@@ -1284,7 +1325,7 @@
       </div>
 
       <!-- PR 7: Task R24-T037 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T037</div>
         <div>
           <div class="pr-meta-row">
@@ -1303,7 +1344,7 @@
       </div>
 
       <!-- PR 8: Task R24-T038 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T038</div>
         <div>
           <div class="pr-meta-row">
@@ -1322,7 +1363,7 @@
       </div>
 
       <!-- PR 9: Task R24-T039 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T039</div>
         <div>
           <div class="pr-meta-row">
@@ -1341,7 +1382,7 @@
       </div>
 
       <!-- PR 10: Task R24-T040 -->
-      <div class="apple-pr-entry">
+      <div class="apple-pr-entry scroll-reveal">
         <div class="apple-id-pill">Task R24-T040</div>
         <div>
           <div class="pr-meta-row">
@@ -1363,22 +1404,19 @@
   </section>
 
   <!-- ========================================================
-       SECTION 4: PROJECTS (2.5 Marks)
-       Rubric: At least 2 projects covering Problem Statement,
-       Solution Architecture, Tech Stack, Individual Contribution,
-       and Repository Link with Documentation.
+       SECTION 4: PROJECTS
        ======================================================== -->
   <section class="apple-section" id="projects">
     <div class="section-intro">
       <span class="section-eyebrow">04 / Portfolio Showcase</span>
-      <h2 class="section-headline">4. Featured Projects.</h2>
+      <h2 class="section-headline">Featured Projects.</h2>
       <p class="section-subheadline">Architectural overviews of original engineering work, systems design, and applied models.</p>
     </div>
 
     <div class="apple-projects-gallery">
 
       <!-- Project 1: Vakeel-Desk -->
-      <div class="project-apple-tile">
+      <div class="project-apple-tile scroll-reveal">
         <div>
           <div class="project-tile-top">
             <span class="project-big-name">Vakeel Desk</span>
@@ -1416,7 +1454,7 @@
       </div>
 
       <!-- Project 2: Varanasi Perplexity Explorer -->
-      <div class="project-apple-tile">
+      <div class="project-apple-tile scroll-reveal">
         <div>
           <div class="project-tile-top">
             <span class="project-big-name">Varanasi: Perplexity Chronicle</span>
@@ -1453,7 +1491,7 @@
       </div>
 
       <!-- Project 3: Mini Google 1998 -->
-      <div class="project-apple-tile">
+      <div class="project-apple-tile scroll-reveal">
         <div>
           <div class="project-tile-top">
             <span class="project-big-name">Mini Google 1998</span>
@@ -1490,7 +1528,7 @@
       </div>
 
       <!-- Project 4: LLM Pipeline Explorer -->
-      <div class="project-apple-tile">
+      <div class="project-apple-tile scroll-reveal">
         <div>
           <div class="project-tile-top">
             <span class="project-big-name">LLM Pipeline Explorer</span>
@@ -1530,22 +1568,19 @@
   </section>
 
   <!-- ========================================================
-       SECTION 5: EDUCATION AND ACHIEVEMENTS (1 Mark)
-       Rubric: Academic background (degree, institution, expected
-       grad date) along with verified accomplishments with dates
-       and verification links.
+       SECTION 5: EDUCATION AND ACHIEVEMENTS
        ======================================================== -->
   <section class="apple-section" id="education">
     <div class="section-intro">
       <span class="section-eyebrow">05 / Credentials</span>
-      <h2 class="section-headline">5. Education & Achievements.</h2>
+      <h2 class="section-headline">Education & Achievements.</h2>
       <p class="section-subheadline">Academic degrees and verified competitive achievements with external links.</p>
     </div>
 
     <div class="apple-credentials-row">
 
       <!-- Education Box -->
-      <div class="apple-credential-card">
+      <div class="apple-credential-card scroll-reveal">
         <div class="card-header-label">
           <span>🎓 Academic Background</span>
         </div>
@@ -1563,7 +1598,7 @@
       </div>
 
       <!-- Achievements Box -->
-      <div class="apple-credential-card">
+      <div class="apple-credential-card scroll-reveal">
         <div class="card-header-label">
           <span>🏆 Verified Accomplishments</span>
         </div>
@@ -1590,21 +1625,19 @@
   </section>
 
   <!-- ========================================================
-       SECTION 6: CONTACT (1 Mark)
-       Rubric: Functional links to Professional Email, GitHub
-       (must match course PR username), and LinkedIn.
+       SECTION 6: CONTACT
        ======================================================== -->
   <section class="apple-section" id="contact">
     <div class="section-intro">
-      <span class="section-eyebrow">06 / Connect</span>
-      <h2 class="section-headline">6. Professional Contact.</h2>
-      <p class="section-subheadline">Verified channels matching official course submission identities.</p>
+      <span class="section-eyebrow">06 / Connectivity</span>
+      <h2 class="section-headline">Get in Touch.</h2>
+      <p class="section-subheadline">Verified professional channels matching official course submission identities.</p>
     </div>
 
     <div class="apple-contact-grid">
 
       <!-- Email -->
-      <a class="apple-contact-tile" href="mailto:ritvik.vangapalli@gmail.com">
+      <a class="apple-contact-tile scroll-reveal" href="mailto:ritvik.vangapalli@gmail.com">
         <div class="contact-icon-box">✉️</div>
         <div class="contact-text-box">
           <span class="contact-type-label">Professional Email</span>
@@ -1613,7 +1646,7 @@
       </a>
 
       <!-- GitHub -->
-      <a class="apple-contact-tile" href="https://github.com/ritvikvangapalli" target="_blank" rel="noopener noreferrer">
+      <a class="apple-contact-tile scroll-reveal" href="https://github.com/ritvikvangapalli" target="_blank" rel="noopener noreferrer">
         <div class="contact-icon-box">🐙</div>
         <div class="contact-text-box">
           <span class="contact-type-label">GitHub Profile (Verified Course Match)</span>
@@ -1622,7 +1655,7 @@
       </a>
 
       <!-- LinkedIn -->
-      <a class="apple-contact-tile" href="https://www.linkedin.com/in/ritvik-vangapalli-349851452/" target="_blank" rel="noopener noreferrer">
+      <a class="apple-contact-tile scroll-reveal" href="https://www.linkedin.com/in/ritvik-vangapalli-349851452/" target="_blank" rel="noopener noreferrer">
         <div class="contact-icon-box">💼</div>
         <div class="contact-text-box">
           <span class="contact-type-label">LinkedIn Profile</span>
@@ -1651,14 +1684,119 @@
   </div>
 </footer>
 
+<!-- Parallax Particle Canvas & Advanced Scroll Mechanics -->
 <script>
-window.addEventListener("scroll", () => {
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  if (docHeight > 0) {
-    const progress = window.scrollY / docHeight;
-    document.getElementById("scrollProgress").style.transform = `scaleX(${progress})`;
+// ---------- Multi-Layer Parallax Ambient Canvas ----------
+(function() {
+  const canvas = document.getElementById("parallaxCanvas");
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
   }
-});
+  window.addEventListener("resize", resize);
+  resize();
+
+  class ParallaxParticle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = Math.random() * 2.0 + 0.5;
+      // 3 distinct depth layers: foreground (moves fast), midground, background
+      this.layer = Math.random() < 0.25 ? 3 : (Math.random() < 0.6 ? 2 : 1);
+      this.speedY = -(this.layer * 0.15 + Math.random() * 0.1);
+      this.alpha = (this.layer / 3) * 0.5 + 0.15;
+    }
+    update(scrollOffset) {
+      this.y += this.speedY;
+      if (this.y < 0) this.y = height;
+    }
+    draw(scrollOffset) {
+      // Parallax offset proportional to layer depth
+      const parallaxY = (this.y - (scrollOffset * 0.25 * this.layer) % height + height) % height;
+      ctx.beginPath();
+      ctx.arc(this.x, parallaxY, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(147, 197, 253, ${this.alpha})`;
+      ctx.shadowBlur = this.layer * 3;
+      ctx.shadowColor = "rgba(41, 151, 255, 0.4)";
+      ctx.fill();
+    }
+  }
+
+  const particleCount = Math.min(75, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new ParallaxParticle());
+  }
+
+  let lastScrollY = window.scrollY;
+  const meshBg = document.getElementById("meshBg");
+
+  window.addEventListener("scroll", () => {
+    lastScrollY = window.scrollY;
+    
+    // Smooth progress indicator
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight > 0) {
+      const progress = window.scrollY / docHeight;
+      document.getElementById("scrollProgress").style.transform = `scaleX(${progress})`;
+    }
+
+    // Parallax shift on mesh background
+    if (meshBg) {
+      meshBg.style.transform = `translateY(${lastScrollY * 0.08}px)`;
+    }
+  }, { passive: true });
+
+  function renderLoop() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.update(lastScrollY);
+      p.draw(lastScrollY);
+    });
+    requestAnimationFrame(renderLoop);
+  }
+  renderLoop();
+})();
+
+// ---------- Intersection Observer for Smooth View-Timeline Reveals ----------
+const revealNodes = document.querySelectorAll(".scroll-reveal");
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, idx) => {
+    if (entry.isIntersecting) {
+      // Staggered reveal based on card presence
+      entry.target.classList.add("revealed");
+    }
+  });
+}, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+revealNodes.forEach(node => revealObserver.observe(node));
+
+// ---------- Active ScrollSpy for Apple Navigation Links ----------
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-spy");
+
+window.addEventListener("scroll", () => {
+  let currentId = "";
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    if (window.scrollY >= sectionTop) {
+      currentId = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === `#${currentId}`) {
+      link.classList.add("active");
+    }
+  });
+}, { passive: true });
 </script>
 
 </body>
